@@ -2,7 +2,7 @@
 
 In this Wiki page you will find everything you need to create a to-do list using React. 
 
-****Requirements for the Training Module:****
+# Requirements for the Training Module:
 * A code editor preferably Visual Studio Code.
 * Download Node.js
 
