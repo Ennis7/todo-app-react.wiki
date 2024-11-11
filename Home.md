@@ -41,7 +41,7 @@ const MyComponent = () => {
   return <h1>Hello, World!</h1>;
 }
 
-export default MyComponent;
+export default MyComponent;```
 
 React Syntax Includes:
 1. JSX - JavaScript XML is highly recommended because it makes it easy to write React components although it is not required.
