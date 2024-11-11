@@ -43,3 +43,11 @@ const MyComponent = () => {
 
 export default MyComponent;
 
+React Syntax Includes:
+1. JSX - JavaScript XML is highly recommended because it makes it easy to write React components although it is not required.
+2. Components - There are two main components in React, Function Components and class components. 
+* Function Components are JavaScript functions that return JSX. 
+* Class Components are older React syntax and can hold state and lifecycle methods. 
+3. Props (Properties) - A parent component can pass data to a child component using props but are immutable within the child component.  
+4. State - State is used for storing dynamic data and can be changed during the lifecycle of the component. 
+5. Event Handling - 
