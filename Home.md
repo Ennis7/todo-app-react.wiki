@@ -27,7 +27,7 @@ We will walk through the process of setting up Node.js and npm inside Visual Stu
 
 
 ## Introduction to React
-React is one of the most popular JavaScript libraries for building user interfaces. developed and maintained by Facebook since 2013, React has since become one of the most widely used tools for developing high-performance web applications. It enables developers to create single-page applications (SPAs) where the user interface is made up of reusable components. This component-based architecture makes it easier to manage and scale complex applications. React's greatest strength is its ability to efficiently update and render components in response to data changes, without the need for a full page reload. By using a virtual DOM (Document Object Model), React can quickly determine which parts of the page need to be updated, improving performance and delivering a smoother, more responsive user experience.
+React is one of the most popular JavaScript libraries for building user interfaces. Developed and maintained by Facebook since 2013, React has since become one of the most widely used tools for developing high-performance web applications. It enables developers to create single-page applications (SPAs) where the user interface is made up of reusable components. This component-based architecture makes it easier to manage and scale complex applications. React's greatest strength is its ability to efficiently update and render components in response to data changes, without the need for a full page reload. By using a virtual DOM (Document Object Model), React can quickly determine which parts of the page need to be updated, improving performance and delivering a smoother, more responsive user experience.
 
 ## React Syntax:
 
