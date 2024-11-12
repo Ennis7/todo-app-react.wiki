@@ -184,5 +184,50 @@ export default EditTodoForm;
 
 
 ## Getting started with React 
-1. 
+
+### 1. Install Node.js and npm
+First, you need to have Node.js and npm (Node Package Manager) installed on your computer.
+* Download and install Node.js from [nodejs.org](https://nodejs.org/). It comes with npm, so you don't need to install npm separately.
+* After installation, you can verify it by running the following commands in your terminal/command prompt:
+````
+bash
+
+node -v  # Check the Node.js version
+npm -v   # Check the npm version
+````
+### 2. Create a New React App
+The easiest way to start a new React app is by using create-react-app, which is an officially supported way to create single-page React applications with a good default configuration.
+* Open your terminal and run the following command:
+
+````
+npx create-react-app Todolist
+````
+This command will create a new React app named Todolist in a folder with the same name.
+* `npx` is a package runner tool that comes with npm (version 5.2+).
+* `create-react-app` is a tool that sets up a React project with all the default configurations.
+
+For this project we used Vite. In the terminal type:
+````
+npm create vite@latest your-project-name -- --template react
+````
+You can replace your-project-name with whatever you’d like to name the project.
+
+After that there will be a prompt to select a framework. Choose React and JavaScript and select no for TypeScript.
+
+### 3. Navigate to Your Project Folder
+Once the project setup is complete. Use this command to change to the project directory: `cd` then the name of your project and in this case Todolist.
+
+``cd your-project-name``
+After cd make sure to use the name of the directory used when you created the project.
+
+### Install Dependencies
+As you build your app, you might need additional packages, like a routing library, state management tools, or UI components.
+
+
+
+
+
+
+
+
 
