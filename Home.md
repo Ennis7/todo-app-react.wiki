@@ -118,3 +118,71 @@ function Counter() {
   );
 }
 ````
+[Learn More About React!](https://react.dev/learn)
+## Examples from TodoList React App
+The EditTodoForm is a React Functional component. Functional components are the most common type of component used in modern React, especially with the introduction of hooks. This example uses the **useState** hook to manage the component's internal state, specifically to track the value of the input field. 
+``
+const [value, setValue] = useState("");
+``
+The component also uses the **useEffect** hook to sync the input field's value with the task prop. This ensures that when the task changes, the input is updated accordingly. The component also includes a form element with an input field and a submit button. It manages the form submission by preventing the default form action and instead calling the editTodo function which is passed as a property with the updated task value.
+
+* value: This is the value that the input field reflects. It is linked to the component’s state.
+* setValue: This function is used to update the state as the user types into the input field.
+
+``
+<input
+    type="text"
+    className='todo-input'
+    value={value} // This binds the input field's value to the state 'value'
+    placeholder='Update task'
+    onChange={(e) => setValue(e.target.value)} // Updates state with the new value as user types
+/>
+``
+
+````
+import React, { useState } from 'react';
+
+const EditTodoForm = ({ editTodo, task }) => {
+    const [value, setValue] = useState("");
+
+    const handleSubmit = e => {
+        e.preventDefault();
+        editTodo(value, task.id); // Calls editTodo function passed as prop
+        setValue(""); // Clears the input field after submit
+    };
+
+    return (
+        <form className='TodoForm' onSubmit={handleSubmit}>
+            <input
+                type="text"
+                className='todo-input'
+                value={value} // The input's value is bound to state 'value'
+                placeholder='Update task'
+                onChange={(e) => setValue(e.target.value)} // Updates state with input value
+            />
+            <button type='submit' className='todo-btn'>Update Task</button>
+        </form>
+    );
+};
+
+export default EditTodoForm;
+
+````
+
+### It accepts two props:
+**editTodo**: A function that handles the logic for editing a task.
+
+**task**: The current task object to be edited (used to initialize the input field with the existing task's text).
+
+````
+<EditTodoForm key={index} editTodo={editTask} task={todo} />
+````
+
+* editTodo is a prop function being passed from the parent component (TodoWrapper) when the form is submitted to edit the task.
+
+* task is a prop object that holds the information about the current todo item being edited. 
+
+
+## Getting started with React 
+1. 
+
