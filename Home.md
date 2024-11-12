@@ -33,21 +33,88 @@ React is one of the most popular JavaScript libraries for building user interfac
 
 React syntax combines JavaScript and HTML-like code, which is known as JSX (JavaScript XML). This allows the user to write HTML structures in the same file as JavaScript code. 
 
+````
+const element = <h1>Hello, World!</h1>;
 
-```javascript
-import React from 'react';
+````
 
-const MyComponent = () => {
-  return <h1>Hello, World!</h1>;
+## React Components
+Components are the basic building blocks of a React app. Each component is a JavaScript function or class that returns a piece of UI. Components allow for an organized and reusable codebase. There are two types of components, Functional and class components. 
+
+### Functional Components 
+Functional components are JavaScript functions that take in a property as an argument and return JSX. They are simple, stateless, and ideal for components that don’t need to manage their own state or lifecycle events.
+For example - This function is a valid React component because it accepts a single props (properties) object argument with data and returns a React element.
+````
+function Welcome(props) {
+  return <h1>Hello, {props.name}</h1>;
+}
+````
+### Class Components 
+Class components are ES6 classes that extend React.Component. They include a render() method that returns JSX and can manage state and lifecycle methods. Class components were more commonly used before the introduction of hooks, which brought state and lifecycle handling to functional components as well.
+For example, this class component will be the same as the example but with additional features for state and life cycle management. 
+````
+import React, { Component } from 'react';
+class Welcome extends React.Component {
+  render() {
+    return <h1>Hello, {this.props.name}</h1>;
+  }
+}
+````
+### Properties
+Props are inputs to components that allow you to pass data from a parent component to a child component. They make components dynamic and reusable by enabling them to render different outputs based on the data passed in. Probs are relatively straightforward to use because data is passed down as they are. Their one disadvantage is that they are read-only, meaning that a component receiving props cannot modify them. If you need to update a value, it’s best to store it in the component’s state.
+
+````
+function UserCard(props) {
+  return (
+    <div>
+      <h2>{props.name}</h2>
+      <p>Age: {props.age}</p>
+    </div>
+  );
 }
 
-export default MyComponent;```
+// Usage
+<UserCard name="Alice" age={30} />
+<UserCard name="Bob" age={25} />
+````
+### State 
+State is a special object in React used to manage dynamic data within a component. Unlike props, which are read-only and passed in from the parent, state is mutable and can be changed within the component itself. Updating the state triggers a re-render of the component, making the UI responsive to changes.
 
-React Syntax Includes:
-1. JSX - JavaScript XML is highly recommended because it makes it easy to write React components although it is not required.
-2. Components - There are two main components in React, Function Components and class components. 
-* Function Components are JavaScript functions that return JSX. 
-* Class Components are older React syntax and can hold state and lifecycle methods. 
-3. Props (Properties) - A parent component can pass data to a child component using props but are immutable within the child component.  
-4. State - State is used for storing dynamic data and can be changed during the lifecycle of the component. 
-5. Event Handling - 
+**Example of Class state components**
+State is declared in the constructor and can be updated with this.setState.
+````
+class Counter extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { count: 0 };
+  }
+
+  increment = () => {
+    this.setState({ count: this.state.count + 1 });
+  }
+
+  render() {
+    return (
+      <div>
+        <h1>Count: {this.state.count}</h1>
+        <button onClick={this.increment}>Increment</button>
+      </div>
+    );
+  }
+}
+````
+With the introduction of the **useState** hook, state can now be managed within **functional components**.
+````
+import React, { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h1>Count: {count}</h1>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+}
+````
