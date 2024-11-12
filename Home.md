@@ -214,7 +214,10 @@ After that there will be a prompt to select a framework. Choose React and JavaSc
 ### 3. Navigate to Your Project Folder
 Once the project setup is complete. Use this command to change to the project directory: `cd` then the name of your project and in this case Todolist.
 
-``cd your-project-name``
+````
+cd your-project-name
+````
+
 After cd make sure to use the name of the directory used when you created the project.
 
 ***
@@ -223,9 +226,13 @@ After cd make sure to use the name of the directory used when you created the pr
 ### 4. Install Dependencies
 As you build your app, you might need additional packages, like a routing library, state management tools, or UI components.
 In the terminal type: 
-````npm install @phosphor-icons/react uuid````
+````
+npm install @phosphor-icons/react uuid
+````
 
-````npm install ````
+````
+npm install 
+````
 
 ***
 
