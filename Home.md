@@ -218,6 +218,12 @@ In the terminal type: `npm install <package-name>`
 npm install 
 ``
 
+### Start the Development Server
+In the terminal type: 
+````
+npm run dev
+````
+The project should now be live. Open a browser window and go to the localhost displayed in the terminal.
 
 
 
