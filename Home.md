@@ -195,6 +195,9 @@ bash
 node -v  # Check the Node.js version
 npm -v   # Check the npm version
 ````
+
+***
+
 ### 2. Create a New React App
 
 For this project we used Vite. In the terminal type:
@@ -205,11 +208,17 @@ You can replace your-project-name with whatever you’d like to name the project
 
 After that there will be a prompt to select a framework. Choose React and JavaScript and select no for TypeScript.
 
+***
+
+
 ### 3. Navigate to Your Project Folder
 Once the project setup is complete. Use this command to change to the project directory: `cd` then the name of your project and in this case Todolist.
 
 ``cd your-project-name``
 After cd make sure to use the name of the directory used when you created the project.
+
+***
+
 
 ### 4. Install Dependencies
 As you build your app, you might need additional packages, like a routing library, state management tools, or UI components.
@@ -218,12 +227,18 @@ In the terminal type: `npm install <package-name>`
 npm install 
 ``
 
+***
+
+
 ### 5. Start the Development Server
 In the terminal type: 
 ````
 npm run dev
 ````
 The project should now be live. Open a browser window and go to the localhost displayed in the terminal.
+
+***
+
 
 
 
