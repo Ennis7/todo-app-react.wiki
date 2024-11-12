@@ -211,14 +211,14 @@ Once the project setup is complete. Use this command to change to the project di
 ``cd your-project-name``
 After cd make sure to use the name of the directory used when you created the project.
 
-### Install Dependencies
+### 4. Install Dependencies
 As you build your app, you might need additional packages, like a routing library, state management tools, or UI components.
 In the terminal type: `npm install <package-name>`
 ``
 npm install 
 ``
 
-### Start the Development Server
+### 5. Start the Development Server
 In the terminal type: 
 ````
 npm run dev
