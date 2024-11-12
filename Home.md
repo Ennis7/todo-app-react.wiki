@@ -33,7 +33,7 @@ React is one of the most popular JavaScript libraries for building user interfac
 
 React syntax combines JavaScript and HTML-like code, which is known as JSX (JavaScript XML). This allows the user to write HTML structures in the same file as JavaScript code. 
 
-````
+````ruby
 const element = <h1>Hello, World!</h1>;
 
 ````
@@ -44,7 +44,7 @@ Components are the basic building blocks of a React app. Each component is a Jav
 ### Functional Components 
 Functional components are JavaScript functions that take in a property as an argument and return JSX. They are simple, stateless, and ideal for components that don’t need to manage their own state or lifecycle events.
 For example - This function is a valid React component because it accepts a single props (properties) object argument with data and returns a React element.
-````
+````ruby
 function Welcome(props) {
   return <h1>Hello, {props.name}</h1>;
 }
@@ -52,7 +52,7 @@ function Welcome(props) {
 ### Class Components 
 Class components are ES6 classes that extend React.Component. They include a render() method that returns JSX and can manage state and lifecycle methods. Class components were more commonly used before the introduction of hooks, which brought state and lifecycle handling to functional components as well.
 For example, this class component will be the same as the example but with additional features for state and life cycle management. 
-````
+````ruby
 import React, { Component } from 'react';
 class Welcome extends React.Component {
   render() {
@@ -63,7 +63,7 @@ class Welcome extends React.Component {
 ### Properties
 Props are inputs to components that allow you to pass data from a parent component to a child component. They make components dynamic and reusable by enabling them to render different outputs based on the data passed in. Probs are relatively straightforward to use because data is passed down as they are. Their one disadvantage is that they are read-only, meaning that a component receiving props cannot modify them. If you need to update a value, it’s best to store it in the component’s state.
 
-````
+````ruby
 function UserCard(props) {
   return (
     <div>
@@ -82,7 +82,8 @@ State is a special object in React used to manage dynamic data within a componen
 
 **Example of Class state components**
 State is declared in the constructor and can be updated with this.setState.
-````
+
+````ruby
 class Counter extends React.Component {
   constructor(props) {
     super(props);
@@ -104,7 +105,7 @@ class Counter extends React.Component {
 }
 ````
 With the introduction of the **useState** hook, state can now be managed within **functional components**.
-````
+````ruby
 import React, { useState } from 'react';
 
 function Counter() {
@@ -129,7 +130,7 @@ The component also uses the **useEffect** hook to sync the input field's value w
 * value: This is the value that the input field reflects. It is linked to the component’s state.
 * setValue: This function is used to update the state as the user types into the input field.
 
-``
+````ruby
 <input
     type="text"
     className='todo-input'
@@ -137,9 +138,9 @@ The component also uses the **useEffect** hook to sync the input field's value w
     placeholder='Update task'
     onChange={(e) => setValue(e.target.value)} // Updates state with the new value as user types
 />
-``
-
 ````
+
+````ruby
 import React, { useState } from 'react';
 
 const EditTodoForm = ({ editTodo, task }) => {
@@ -174,7 +175,7 @@ export default EditTodoForm;
 
 **task**: The current task object to be edited (used to initialize the input field with the existing task's text).
 
-````
+````ruby
 <EditTodoForm key={index} editTodo={editTask} task={todo} />
 ````
 
@@ -189,9 +190,7 @@ export default EditTodoForm;
 First, you need to have Node.js and npm (Node Package Manager) installed on your computer.
 * Download and install Node.js from [nodejs.org](https://nodejs.org/). It comes with npm, so you don't need to install npm separately.
 * After installation, you can verify it by running the following commands in your terminal/command prompt:
-````
-bash
-
+````ruby
 node -v  # Check the Node.js version
 npm -v   # Check the npm version
 ````
@@ -201,7 +200,7 @@ npm -v   # Check the npm version
 ### 2. Create a New React App
 
 For this project we used Vite. In the terminal type:
-````
+````ruby
 npm create vite@latest your-project-name -- --template react
 ````
 You can replace your-project-name with whatever you’d like to name the project.
@@ -214,7 +213,7 @@ After that there will be a prompt to select a framework. Choose React and JavaSc
 ### 3. Navigate to Your Project Folder
 Once the project setup is complete. Use this command to change to the project directory: `cd` then the name of your project and in this case Todolist.
 
-````
+````ruby
 cd your-project-name
 ````
 
@@ -226,11 +225,11 @@ After cd make sure to use the name of the directory used when you created the pr
 ### 4. Install Dependencies
 As you build your app, you might need additional packages, like a routing library, state management tools, or UI components.
 In the terminal type: 
-````
+````html javascript ruby
 npm install @phosphor-icons/react uuid
 ````
 
-````
+````ruby
 npm install 
 ````
 
@@ -239,7 +238,7 @@ npm install
 
 ### 5. Start the Development Server
 In the terminal type: 
-````
+````ruby
 npm run dev
 ````
 The project should now be live. Open a browser window and go to the localhost displayed in the terminal.
