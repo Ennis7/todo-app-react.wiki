@@ -222,10 +222,10 @@ After cd make sure to use the name of the directory used when you created the pr
 
 ### 4. Install Dependencies
 As you build your app, you might need additional packages, like a routing library, state management tools, or UI components.
-In the terminal type: `npm install <package-name>`
-``
-npm install 
-``
+In the terminal type: 
+````npm install @phosphor-icons/react uuid````
+
+````npm install ````
 
 ***
 
