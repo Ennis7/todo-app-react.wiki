@@ -5,14 +5,18 @@
 * Open the folder in Visual Studios code by going to **File --> Open Folder** and selecting the extracted todo-app-react folder.
 * Open the Terminal in VS code by selecting the **Terminal** tab in the menu bar. 
 * Type this command in the terminal to check if Node.js is installed - ``Node -v`` If there is an error, the user needs to install Node.js
-* Type 
-
 * In the terminal enter:
 ``npm Install``
 
+* to check if npm is installed run this command in the terminal- ``Npm -v`` 
+* If there is an error, you need to open PowerShell as Administrator.
+* Go to the terminal shortcut and right click. Then pick Run as administrator.
+* In the terminal add the code below one at a time.
+``Get-ExecutionPolicy``
+``Set-ExecutionPolicy RemoteSigned``
 
 
-This command is used in node.is projects to install dependencies and libraries to ensure the project has all the required files to run. 
+This command is used in node.js projects to install dependencies and libraries to ensure the project has all the required files to run. 
 
 * Next enter ``npm run dev`` in the terminal to start the development server. 
 * After the command runs, Click or copy the Local Server url into a browser to display the app. 
