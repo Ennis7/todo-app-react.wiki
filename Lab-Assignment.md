@@ -4,19 +4,26 @@
 * Go to GitHub and download the [Starter Folder](https://github.com/Ennis7/todo-app-react/tree/starter).
 * Open the folder in Visual Studios code by going to **File --> Open Folder** and selecting the extracted todo-app-react folder.
 * Open the Terminal in VS code by selecting the **Terminal** tab in the menu bar. 
+* Type this command in the terminal to check if Node.js is installed - ``Node -v`` If there is an error, the user needs to install Node.js
+* Type 
+
 * In the terminal enter:
 ``npm Install``
 
+
+
 This command is used in node.is projects to install dependencies and libraries to ensure the project has all the required files to run. 
 
-* Next enter ``npm start`` or ``npm start dev`` in the terminal to start the development server. 
+* Next enter ``npm run dev`` in the terminal to start the development server. 
+* After the command runs, Click or copy the Local Server url into a browser to display the app. 
 
 This starter folder includes some base code and files to create the To-do List app. This lab will focus on building the component pages and the codes required to create the logic behind each app functionality. 
 
 1. ### Setting Up Form Layout
 * open up **TodoForm.jsx**
 * In the TodoForm.jsx file, update the return statement to render the form layout for adding tasks. 
-```return (
+```
+return (
    //This is where the task are entered to be added to the list
    <form className='TodoForm' onSubmit={handleSubmit}>
        <input
@@ -58,5 +65,59 @@ return (
 The completed [EditTodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/EditTodoForm.jsx) file should look like this. 
 
 > Similar to the task creation form, we have a `<form>` element that includes an input field and a submit button. However, this form is designed for editing an existing task. The `<input>` field is a controlled component, just like in the "Add Task" form. The `value={value`} binds the input's value to the state variable value, ensuring that the field reflects the current state. When the user clicks this button, it triggers the handleSubmit function, which processes the edited task (e.g., updating it in the task list).
+
+3. ### Add a Heading
+* Open TodoWrapper.jsx 
+* Add the following `<h1>` inside the div: 
+``<h1>List:</h1>``
+> This adds a heading above your to-do list.
+
+4. ### State Management Functions 
+* In the TodoWrapper.jsx file, we will define several functions to manage the state of our list of tasks (todos). These functions will use React's useState hook to manage the state, and each function will perform a specific task, such as adding, editing, completing, or deleting todos. 
+
+Below `const TodoWrapper = () => {` add in the code below.
+
+
+```
+     // This uses React’s useState hook to create a state variable (todos) with an initial empty array.   
+const [todos, setTodos] = useState([])
+   // function that calls the todos state setter and adds new todo to the list of current todos.
+   const addTodo = todo => {
+       setTodos([...todos, {id: uuidv4(), task: todo,
+           completed: false, isEditing: false}
+       ])
+   }
+   // function that calls the todos state setter and marks the currently checked todo as complete based on the todo id.
+   const toggleComplete = id => {
+       setTodos(todos.map(todo => todo.id === id ?
+           {...todo, completed: !todo.completed} : todo
+       ))
+   }
+   // function that calls the todos state setter and deletes the selected todo based on the todo id.
+   const deleteTodo = id => {
+       setTodos(todos.filter(todo => todo.id !== id))
+   }
+   // function that calls the todos state setter and allows you to set the selected todo in edit mode.
+   const editTodo = id => {
+       setTodos(todos.map(todo => todo.id === id ? {
+           ...todo, isEditing: !todo.isEditing} : todo
+       ))
+   }
+   // function that calls the todos state setter and allows you to edit the selected todo task name.
+   const editTask = (task, id) => {
+       setTodos(todos.map(todo =>
+           todo.id === id ? {...todo, task, isEditing: !todo.isEditing} : todo
+       ))
+   }
+
+```
+>  These functions handle adding, completing, deleting, and editing tasks. **`addTodo(todo)`** takes a **`todo`** as an argument, generates a unique id using **`uuidv4()`**, and sets the completed and isEditing properties to false by default. The **`setTodos`** function is used to update the state with the new todo added to the existing list. 
+
+> The **toggleComplete** function toggles the completed status of a todo. It takes the id of the todo and maps through the current todos array. If the todo's id matches, it updates the completed field otherwise, it returns the todo unchanged.
+
+> The **deleteTodo** function deletes a todo list item by filtering out the todo item with the given id from the todos array and updates the state to reflect the new list of todos.
+
+> The **editTodo** function toggles the isEditing state of a todo item. It helps switch a todo item into edit mode, allowing the user to modify the task and 
+
 
 
