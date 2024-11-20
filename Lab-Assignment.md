@@ -21,7 +21,9 @@
 
 
 * Next enter ``npm run dev`` in the terminal to start the development server. 
-* After the command runs, Click or copy the Local Server url into a browser to display the app. 
+* After the command runs, Click or copy the Local Server url into a browser to display the app. (Example of link but yours can look different) - 
+
+> http://localhost:5173/ 
 
 This starter folder includes some base code and files to create the To-do List app. This lab will focus on building the component pages and the codes required to create the logic behind each app functionality. 
 
