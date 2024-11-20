@@ -125,7 +125,9 @@ const [todos, setTodos] = useState([])
 
 > The **deleteTodo** function deletes a todo list item by filtering out the todo item with the given id from the todos array and updates the state to reflect the new list of todos.
 
-> The **editTodo** function toggles the isEditing state of a todo item. It helps switch a todo item into edit mode, allowing the user to modify the task and 
+> The **editTodo** function toggles the isEditing state of a todo item. It helps switch a todo item into edit mode, allowing the user to modify the task.
+
+> The **editTask** function updates the task name of a todo based on its id. 
 
 
 
