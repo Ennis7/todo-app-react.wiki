@@ -30,7 +30,7 @@ This starter folder includes some base code and files to create the To-do List a
 1. ### Setting Up Form Layout
 * open up **TodoForm.jsx**
 * In the TodoForm.jsx file, update the return statement to render the form layout for adding tasks. 
-```
+```` ruby
 return (
    //This is where the task are entered to be added to the list
    <form className='TodoForm' onSubmit={handleSubmit}>
@@ -45,7 +45,7 @@ return (
 <button type='submit' className='todo-btn'>Add Task</button>
    </form>
  )
-```
+````
 The TodoForm.jsx page should look like this. (Here is An example of the [TodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/TodoForm.jsx)) 
 
 > In this code, we define a `<form>` element that includes an input field and a submit button. The `<input>` field is a controlled component. This means its value is directly tied to the value state variable. The **value={value}** attribute ensures that the input field reflects the state. For state management, The onChange handler updates the value state with the current input whenever the user types something. This makes the input field responsive to user input. Overall this code sets up the layout for entering a task. The input field is controlled by the value state and every time the user types, the state is updated. The submit button adds the task by invoking the handleSubmit function.
@@ -53,7 +53,7 @@ The TodoForm.jsx page should look like this. (Here is An example of the [TodoFor
 2. ### Edit Task Form 
 * Open up EditTodoForm.jsx 
 * update the return statement to render the form layout for editing tasks with this code.
-```
+```` ruby
 return (
    <form className='TodoForm' onSubmit={handleSubmit}>
    <input
@@ -68,7 +68,7 @@ return (
    </form>
  )
 
-```
+````
 
 The completed [EditTodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/EditTodoForm.jsx) file should look like this. 
 
@@ -77,7 +77,9 @@ The completed [EditTodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/m
 3. ### Add a Heading
 * Open TodoWrapper.jsx 
 * Add the following `<h1>` inside the div: 
-``<h1>List:</h1>``
+```` ruby
+<h1>List:</h1>
+````
 > This adds a heading above your to-do list.
 
 4. ### State Management Functions 
@@ -86,7 +88,7 @@ The completed [EditTodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/m
 Below `const TodoWrapper = () => {` add in the code below.
 
 
-```
+```` ruby
      // This uses React’s useState hook to create a state variable (todos) with an initial empty array.   
 const [todos, setTodos] = useState([])
    // function that calls the todos state setter and adds new todo to the list of current todos.
@@ -118,7 +120,7 @@ const [todos, setTodos] = useState([])
        ))
    }
 
-```
+````
 >  These functions handle adding, completing, deleting, and editing tasks. **`addTodo(todo)`** takes a **`todo`** as an argument, generates a unique id using **`uuidv4()`**, and sets the completed and isEditing properties to false by default. The **`setTodos`** function is used to update the state with the new todo added to the existing list. 
 
 > The **toggleComplete** function toggles the completed status of a todo. It takes the id of the todo and maps through the current todos array. If the todo's id matches, it updates the completed field otherwise, it returns the todo unchanged.
@@ -132,7 +134,7 @@ const [todos, setTodos] = useState([])
 5.) Connect the Add Task Form
 File: TodoForm.jsx
 Update TodoForm to manage state and call the addTodo function:
-```
+```` ruby
 const TodoForm = ({addTodo}) => {
   const [value, setValue] = useState("")
   const handleSubmit = e => {
@@ -159,7 +161,7 @@ const TodoForm = ({addTodo}) => {
     </form>
   )
 }
-```
+````
 Manages the state for the input value. When the form is submitted it calls the addTodos function that is passed from the parent to add a new todo to the list. 
 After submission the input field is cleared. 
 
@@ -167,13 +169,13 @@ After submission the input field is cleared.
 Add below <h1>List:</h1> in the return 
 This shows the list but not the values inside the list. 
 (TodoWrapper.jsx)
-```
+```` ruby
 <TodoForm addTodo={addTodo}/>
 // maps over todos array and displays a list of Todo components
  {todos?.map((todo, index) => (
                <Todo task={todo} key={index} />
            ))}
-```
+````
 Rendering a form for adding new to-do tasks through the TodoForm component. 
 Maps through the todos array and displays a Todo component for each item in the array, passing the task as a prop (task={todo}). 
 
@@ -182,7 +184,7 @@ Maps through the todos array and displays a Todo component for each item in the 
 7.) Replace the const and return in the Todo.jsx
 This brings in the values when adding new tasks to the list 
 (Todo.jsx)
-```
+```` ruby
 const Todo = ({task}) => {
    return (
      // displays the to-dos that have been added by pulling
@@ -191,24 +193,24 @@ const Todo = ({task}) => {
      </div>
    )
  }
-```
+````
 
 
 
 8.) Adding an edit and delete icons and giving them function
 In the Todo.jsx below the <p> tag add the code below
-```
+```` ruby
 {/*Give the icons an onClick event to pull in the prop for delete and function for edit from the TodoWrapper*/}
      <div className="icon-container">
        <NotePencil size={20} weight='fill' onClick={() => editTodo(task.id)}/>
        <Trash size={20} weight='fill' onClick={() => deleteTodo(task.id)}/>
      </div>
-```
+````
 This adds the icons and adding function
 
 9.) In the EditTodoForm replace the const with 
 (EditTodoForm.jsx)
-```
+```` ruby
 const EditTodoForm = ({editTodo, task}) => {
    const [value, setValue] = useState("")
    // on form submit prevent default action and call editTodo state setter and reset value to an empty string.
@@ -217,12 +219,12 @@ const EditTodoForm = ({editTodo, task}) => {
        editTodo(value, task.id);
        setValue("")
    }
-```
+````
 
 
 10.) Add in the highlighted code or replace return.
 (TodoWrapper.jsx)
-```
+```` ruby
  return (
        <div className='TodoWrapper'>
          <h1>List:</h1>
@@ -236,21 +238,21 @@ const EditTodoForm = ({editTodo, task}) => {
           )))}
        </div>
    )
-```
+````
 
 11.) We need to update the code in the Todo.jsx to    
 (Todo.jsx)
-```
+```` ruby
 // pulling the prop from the the TodoWrapper
 const Todo = ({task, deleteTodo, editTodo}) => {
-```
+````
 
 Now that edit and delete is working lets make it so we can cross out the items when they have been completed. 
 
 12.) Make it so you can cross out the item 
 Add in highlighted code or replace the const and top part of the return.
 (Todo.jsx)
-```
+```` ruby
 const Todo = ({task, toggleComplete, deleteTodo, editTodo}) => {
  return (
    // displays the to-dos that have been added by pulling
@@ -259,14 +261,14 @@ const Todo = ({task, toggleComplete, deleteTodo, editTodo}) => {
      <p onClick={() => toggleComplete(task.id)}
      className={`${task.completed ? 'completed': ""}`}
      >{task.task}</p>
-```
+````
 
 13.) Add 
 toggleComplete={toggleComplete}
 To the bottom on the return before the deleteTodo and editTodo.
 (TodoWrapper.jsx)
-```
+```` ruby
 toggleComplete={toggleComplete} deleteTodo={deleteTodo} editTodo={editTodo}
 
-```
+````
 
