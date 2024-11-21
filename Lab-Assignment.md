@@ -50,7 +50,7 @@ The TodoForm.jsx page should look like this. (Here is An example of the [TodoFor
 
 > In this code, we define a `<form>` element that includes an input field and a submit button. The `<input>` field is a controlled component. This means its value is directly tied to the value state variable. The **value={value}** attribute ensures that the input field reflects the state. For state management, The onChange handler updates the value state with the current input whenever the user types something. This makes the input field responsive to user input. Overall this code sets up the layout for entering a task. The input field is controlled by the value state and every time the user types, the state is updated. The submit button adds the task by invoking the handleSubmit function.
 
-2. ### Edit Task Form 
+2.) ### Edit Task Form 
 * Open up EditTodoForm.jsx 
 * update the return statement to render the form layout for editing tasks with this code.
 ```` ruby
@@ -74,7 +74,7 @@ The completed [EditTodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/m
 
 > Similar to the task creation form, we have a `<form>` element that includes an input field and a submit button. However, this form is designed for editing an existing task. The `<input>` field is a controlled component, just like in the "Add Task" form. The `value={value`} binds the input's value to the state variable value, ensuring that the field reflects the current state. When the user clicks this button, it triggers the handleSubmit function, which processes the edited task (e.g., updating it in the task list).
 
-3. ### Add a Heading
+3.) ### Add a Heading
 * Open TodoWrapper.jsx 
 * Add the following `<h1>` inside the div: 
 ```` ruby
@@ -82,7 +82,7 @@ The completed [EditTodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/m
 ````
 > This adds a heading above your to-do list.
 
-4. ### State Management Functions 
+4.) ### State Management Functions 
 * In the TodoWrapper.jsx file, we will define several functions to manage the state of our list of tasks (todos). These functions will use React's useState hook to manage the state, and each function will perform a specific task, such as adding, editing, completing, or deleting todos. 
 
 Below `const TodoWrapper = () => {` add in the code below.
