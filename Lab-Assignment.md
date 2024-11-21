@@ -171,11 +171,19 @@ const TodoForm = ({addTodo}) => {
 ````
 > This form manages the input state (value) and triggers the addTodo function when the form is submitted.
 
+> It provides the user with an interface for entering and summiting tasks. it also handles the input, manages the state, and triggers a callback to update the to-do list.
+
+> `const [value, setValue] = useState("");` Manages the current value of the input field and Tracks what the user is typing in. 
+
+> `onSubmit` event in `<form>` and Triggers the `handleSubmit` function when the form is submitted.
+
+> The `addTodo(value)` Takes the new task value as input and adds the task to the `todos` state array `const [todos, setTodos] = useState([]);` so that the `TodoForm` can update the task list. 
+
 ### 6.) Display the To-Do List
 ***
-In the return below ``<h1>List:</h1>`` add in the code below. 
-This diaplays the list but not the values inside using the ''Todo'' component.
-File: TodoWrapper.jsx
+Below the `<h1>List:</h1>` in the return statement of `TodoWrapper.jsx`, add the following code:
+
+File: `TodoWrapper.jsx`
 ```` ruby
 <TodoForm addTodo={addTodo}/>
 // maps over todos array and displays a list of Todo components
@@ -183,15 +191,17 @@ File: TodoWrapper.jsx
                <Todo task={todo} key={index} />
            ))}
 ````
-Rendering a form for adding new to-do tasks through the TodoForm component. 
-Maps over the todos array and passes each todo as a prop to the Todo component to display them. 
 
+> `<TodoForm addTodo={addTodo} />` Render a form to add new to-do tasks through the TodoForm component. 
+
+> `{todos?.map((todo, index) => (...))}` Maps over the todos array and passes each todo as a prop to the Todo component to display them. 
+
+>  The `index` Assigns a unique `key` to each todo task for optimal rendering.
 
 ### 7.) Displaying Tasks in the Todo Component
 ***
-Replace the const and return in the Todo.jsx
-This displays individual tasks.
-The Todo component takes a task as a prop and displays it in a ''<p>'' tag. 
+To display individual tasks, replace the const and return in the Todo.jsx file with the following code:
+
 File: Todo.jsx
 ```` ruby
 const Todo = ({task}) => {
@@ -203,12 +213,13 @@ const Todo = ({task}) => {
    )
  }
 ````
-
-
+This component is responsible for rendering a single task from the to-do list.
+`({ task })` Receives the task object as a prop from the parent `TodoWrapper.jsx`.
+`<p>{task.task}</p>` Accesses the task property of the task object to display its value inside a `<p>` tag.
 
 ### 8.) Adding edit and delete icons
 ***
-In the Todo.jsx below the <p> tag add the code below
+In the Todo.jsx, below the <p> tag add the following code:
 ```` ruby
 {/*Give the icons an onClick event to pull in the prop for delete and function for edit from the TodoWrapper*/}
      <div className="icon-container">
@@ -216,12 +227,19 @@ In the Todo.jsx below the <p> tag add the code below
        <Trash size={20} weight='fill' onClick={() => deleteTodo(task.id)}/>
      </div>
 ````
-This adds the icons and adding function
+* The completed code for [Todo.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/Todo.jsx) should look like this. 
+> These icons came from the website https://phosphoricons.com/. They have a large library of icons that you can choose from and change the color, size, and fill. 
 
-### 9.) State initialization and form submission logic
+> Here we chose the NotePencil for editing and Trash for the delete with size 20 and weight fill for both.
+
+> These two icons have an onClick={} event that Triggers the editTodo function for the NotePencil and the deleteTodo function to remove the task. Both use the (task.id) to determine which task is selected to edit or delete. 
+
+
+### 9.) Updating the EditTodoForm Component
 ***
-> In the EditTodoForm replace the const with 
-(EditTodoForm.jsx)
+To implement the edit functionality, replace the `const EditTodoForm = ({ editTodo, task }) => {};` declaration in the `EditTodoForm.jsx` file with the following:
+
+File:`(EditTodoForm.jsx)`
 ```` ruby
 const EditTodoForm = ({editTodo, task}) => {
    const [value, setValue] = useState("")
@@ -232,9 +250,12 @@ const EditTodoForm = ({editTodo, task}) => {
        setValue("")
    }
 ````
+> This ensures that the EditTodoForm component effectively handles editing tasks in the to-do list, allowing the user to update the task description. 
 
 
-### 10.) Add in the highlighted code or replace return.
+### 10.) 
+
+Add in the highlighted code or replace return.
 ***
 (TodoWrapper.jsx)
 ```` ruby
