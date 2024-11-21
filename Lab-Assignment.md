@@ -253,9 +253,9 @@ const EditTodoForm = ({editTodo, task}) => {
 > This ensures that the EditTodoForm component effectively handles editing tasks in the to-do list, allowing the user to update the task description. 
 
 
-### 10.) 
+### 10.) Dynamic Task List with Conditional Rendering
 
-Add in the highlighted code or replace return.
+Replace the return in `TodoWrapper.jsx` with the following code:
 ***
 (TodoWrapper.jsx)
 ```` ruby
@@ -273,20 +273,27 @@ Add in the highlighted code or replace return.
        </div>
    )
 ````
+> The TodoWrapper component manages the dynamic rendering of the to-do list.
 
-### 11.) We need to update the code in the Todo.jsx to    
+> `todo.isEditing ?` is a conditional rendering that renders the `EditTodoForm `component to update the editTodo function for the current task when it returns true. When the `todo.isEditing?` condition returns false, it Renders the Todo component to display the task as regular text.
+
+> The `todos?.map()` Loops through the todos array and renders either the EditTodoForm or Todo component based on isEditing. 
+
+
+### 11.) Receiving Props   
 ***
+Replace the top line of the `const Todo =` to add in the `deleteTodo` and `editTodo`
+
 (Todo.jsx)
 ```` ruby
 // pulling the prop from the the TodoWrapper
 const Todo = ({task, deleteTodo, editTodo}) => {
 ````
+> With this const in place we can now use the edit and delete icons.
 
-Now that edit and delete is working lets make it so we can cross out the items when they have been completed. 
-
-### 12.) Make it so you can cross out the item 
+### 12.) Completing a Task 
 ***
-Add in highlighted code or replace the const and top part of the return.
+To enable task completion by toggling the completed status update the code in the `const Todo` in `Todo.jsx` with the following code:
 (Todo.jsx)
 ```` ruby
 const Todo = ({task, toggleComplete, deleteTodo, editTodo}) => {
@@ -298,14 +305,30 @@ const Todo = ({task, toggleComplete, deleteTodo, editTodo}) => {
      className={`${task.completed ? 'completed': ""}`}
      >{task.task}</p>
 ````
+> `onClick={() => toggleComplete(task.id)}` triggers the toggleComplete function When the user clicks on the task, and The task.id is passed to identify which task to toggle.
 
-### 13.) Add in toggleComplete in the TodoWrapper.jsx
+> `className={${task.completed ? 'completed' : ''}}` is used to determine if the task is complete, If the `task.completed` is true, the class completed is applied to the <p> tag. If `task.completed` is false, no class is added, and the task remains styled as incomplete.
+
+### 13.) Adding toggleComplete to Mark Tasks as Completed to `TodoWrapper.jsx`
 ***
-toggleComplete={toggleComplete}
-To the bottom on the return before the deleteTodo and editTodo.
+To allow a task to be marked as completed and cross it off, update the TodoWrapper.jsx and add the bolded code to pass the toggleComplete function to the Todo component.
+
 (TodoWrapper.jsx)
+
 ```` ruby
-toggleComplete={toggleComplete} deleteTodo={deleteTodo} editTodo={editTodo}
+<Todo task={todo} key={index}
+// actions that can be taken on the list items. (edit, delete, and mark completed
+**toggleComplete={toggleComplete} deleteTodo={deleteTodo} editTodo={editTodo}/>**
+)))}
+</div>
 
 ````
+> By adding the `toggleComplete={toggleComplete} deleteTodo={deleteTodo} editTodo={editTodo}/>` in it passes the toggleComplete function and allows a task to be marked completed. 
 
+> The user should be able to cross out items on the list.
+
+The App is complete, and users can add 
+
+***
+## App Complete
+Congratulations! You have successfully built a functional To-Do List React application that allows users to add, delete, edit, and mark tasks as complete. Through this module, you've learned how to manage state, handle user interactions, and conditionally render components. By including features such as editing tasks, deleting them, and visually marking them as completed, you've created an interactive task management tool. you can continue to enhance and expand your app by adding more features, improving styling, or integrating it with external APIs for persistent storage. Keep experimenting, and enjoy building powerful applications with React!
