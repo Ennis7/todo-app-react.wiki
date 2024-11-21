@@ -8,7 +8,7 @@
 * In the terminal enter:
 ``npm Install``
 > This command is used in node.js projects to install dependencies and libraries to ensure the project has all the required files to run. 
-* to check if npm is installed properly, run this command in the terminal- ``Npm -v`` 
+* Check if npm is installed properly, run this command in the terminal- ``Npm -v`` 
 * If there is an error, you need to open PowerShell as Administrator.
 * Go to the terminal shortcut and right click. Then pick Run as administrator.
 * In the terminal add the code below one at a time.
