@@ -166,7 +166,7 @@ Manages the state for the input value. When the form is submitted it calls the a
 After submission the input field is cleared. 
 
 6.) Display the To-Do List
-Add below <h1>List:</h1> in the return 
+Add below ``<h1>List:</h1>`` in the return 
 This shows the list but not the values inside the list. 
 (TodoWrapper.jsx)
 ```` ruby
