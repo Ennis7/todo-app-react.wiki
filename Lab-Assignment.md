@@ -207,6 +207,7 @@ const Todo = ({task}) => {
 
 
 ### 8.) Adding an edit and delete icons and giving them function
+***
 In the Todo.jsx below the <p> tag add the code below
 ```` ruby
 {/*Give the icons an onClick event to pull in the prop for delete and function for edit from the TodoWrapper*/}
@@ -218,6 +219,7 @@ In the Todo.jsx below the <p> tag add the code below
 This adds the icons and adding function
 
 ### 9.) In the EditTodoForm replace the const with 
+***
 (EditTodoForm.jsx)
 ```` ruby
 const EditTodoForm = ({editTodo, task}) => {
@@ -232,6 +234,7 @@ const EditTodoForm = ({editTodo, task}) => {
 
 
 ### 10.) Add in the highlighted code or replace return.
+***
 (TodoWrapper.jsx)
 ```` ruby
  return (
@@ -250,6 +253,7 @@ const EditTodoForm = ({editTodo, task}) => {
 ````
 
 ### 11.) We need to update the code in the Todo.jsx to    
+***
 (Todo.jsx)
 ```` ruby
 // pulling the prop from the the TodoWrapper
