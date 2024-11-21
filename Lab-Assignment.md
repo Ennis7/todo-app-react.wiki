@@ -327,7 +327,6 @@ To allow a task to be marked as completed and cross it off, update the TodoWrapp
 
 > The user should be able to cross out items on the list.
 
-The App is complete, and users can add 
 
 ***
 ## App Complete
