@@ -28,6 +28,8 @@
 This starter folder includes some base code and files to create the To-do List app. This lab will focus on building the component pages and the codes required to create the logic behind each app functionality. 
 
 ### 1. Setting Up Form Layout
+***
+
 * open up **TodoForm.jsx**
 * In the TodoForm.jsx file, update the return statement to render the form layout for adding tasks. 
 ```` ruby
