@@ -30,8 +30,9 @@ This starter folder includes some base code and files to create the To-do List a
 ### 1. Setting Up Form Layout
 ***
 
-* open up **TodoForm.jsx**
-* In the TodoForm.jsx file, update the return statement to render the form layout for adding tasks. 
+* open **TodoForm.jsx**
+*To begin, we will focus on creating a form where users can input new tasks. This will be done in TodoForm.jsx.
+* Update the return statement to render the form layout for adding tasks. 
 ```` ruby
 return (
    //This is where the task are entered to be added to the list
@@ -55,7 +56,8 @@ The TodoForm.jsx page should look like this. (Here is An example of the [TodoFor
 ### 2.) Edit Task Form 
 ***
 * Open up EditTodoForm.jsx 
-* update the return statement to render the form layout for editing tasks with this code.
+* Next, we’ll create a form to edit existing tasks. 
+* Update the return statement to render the form layout.
 ```` ruby
 return (
    <form className='TodoForm' onSubmit={handleSubmit}>
@@ -77,18 +79,17 @@ The completed [EditTodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/m
 
 > Similar to the task creation form, we have a `<form>` element that includes an input field and a submit button. However, this form is designed for editing an existing task. The `<input>` field is a controlled component, just like in the "Add Task" form. The `value={value`} binds the input's value to the state variable value, ensuring that the field reflects the current state. When the user clicks this button, it triggers the handleSubmit function, which processes the edited task (e.g., updating it in the task list).
 
-### 3.) Add a Heading
+### 3.) Add a Heading Above the Todo List
 ***
 * Open TodoWrapper.jsx 
 * Add the following `<h1>` inside the div: 
 ```` ruby
 <h1>List:</h1>
 ````
-> This adds a heading above your to-do list.
 
 ### 4.) State Management Functions 
 ***
-* In the TodoWrapper.jsx file, we will define several functions to manage the state of our list of tasks (todos). These functions will use React's useState hook to manage the state, and each function will perform a specific task, such as adding, editing, completing, or deleting todos. 
+* In the TodoWrapper.jsx file, we will define several functions to manage the state of our list of tasks (todos). These functions will use React's useState hook to manage the state, and each function will perform a specific task, such as adding, editing, completing, or deleting tasks. 
 
 Below `const TodoWrapper = () => {` add in the code below.
 
@@ -136,7 +137,7 @@ const [todos, setTodos] = useState([])
 
 > The **editTask** function updates the task name of a todo based on its id. 
 
-### 5.) Connect the Add Task Form
+### 5.) Connecting the Add Task Form to the State
 ***
 File: TodoForm.jsx
 Update TodoForm to manage state and call the addTodo function:
@@ -168,14 +169,13 @@ const TodoForm = ({addTodo}) => {
   )
 }
 ````
-Manages the state for the input value. When the form is submitted it calls the addTodos function that is passed from the parent to add a new todo to the list. 
-After submission the input field is cleared. 
+> This form manages the input state (value) and triggers the addTodo function when the form is submitted.
 
 ### 6.) Display the To-Do List
 ***
-Add below ``<h1>List:</h1>`` in the return 
-This shows the list but not the values inside the list. 
-(TodoWrapper.jsx)
+In the return below ``<h1>List:</h1>`` add in the code below. 
+This diaplays the list but not the values inside using the ''Todo'' component.
+File: TodoWrapper.jsx
 ```` ruby
 <TodoForm addTodo={addTodo}/>
 // maps over todos array and displays a list of Todo components
@@ -184,14 +184,15 @@ This shows the list but not the values inside the list.
            ))}
 ````
 Rendering a form for adding new to-do tasks through the TodoForm component. 
-Maps through the todos array and displays a Todo component for each item in the array, passing the task as a prop (task={todo}). 
+Maps over the todos array and passes each todo as a prop to the Todo component to display them. 
 
 
-(making the code in the the list show up)
-
-### 7.) Replace the const and return in the Todo.jsx
-This brings in the values when adding new tasks to the list 
-(Todo.jsx)
+### 7.) Displaying Tasks in the Todo Component
+***
+Replace the const and return in the Todo.jsx
+This displays individual tasks.
+The Todo component takes a task as a prop and displays it in a ''<p>'' tag. 
+File: Todo.jsx
 ```` ruby
 const Todo = ({task}) => {
    return (
