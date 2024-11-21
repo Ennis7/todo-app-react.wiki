@@ -132,6 +132,7 @@ const [todos, setTodos] = useState([])
 5.) Connect the Add Task Form
 File: TodoForm.jsx
 Update TodoForm to manage state and call the addTodo function:
+```
 const TodoForm = ({addTodo}) => {
   const [value, setValue] = useState("")
   const handleSubmit = e => {
@@ -158,7 +159,7 @@ const TodoForm = ({addTodo}) => {
     </form>
   )
 }
-
+```
 Manages the state for the input value. When the form is submitted it calls the addTodos function that is passed from the parent to add a new todo to the list. 
 After submission the input field is cleared. 
 
@@ -166,12 +167,13 @@ After submission the input field is cleared.
 Add below <h1>List:</h1> in the return 
 This shows the list but not the values inside the list. 
 (TodoWrapper.jsx)
+```
 <TodoForm addTodo={addTodo}/>
 // maps over todos array and displays a list of Todo components
  {todos?.map((todo, index) => (
                <Todo task={todo} key={index} />
            ))}
-
+```
 Rendering a form for adding new to-do tasks through the TodoForm component. 
 Maps through the todos array and displays a Todo component for each item in the array, passing the task as a prop (task={todo}). 
 
@@ -180,6 +182,7 @@ Maps through the todos array and displays a Todo component for each item in the 
 7.) Replace the const and return in the Todo.jsx
 This brings in the values when adding new tasks to the list 
 (Todo.jsx)
+```
 const Todo = ({task}) => {
    return (
      // displays the to-dos that have been added by pulling
@@ -188,23 +191,24 @@ const Todo = ({task}) => {
      </div>
    )
  }
-
+```
 
 
 
 8.) Adding an edit and delete icons and giving them function
 In the Todo.jsx below the <p> tag add the code below
-
+```
 {/*Give the icons an onClick event to pull in the prop for delete and function for edit from the TodoWrapper*/}
      <div className="icon-container">
        <NotePencil size={20} weight='fill' onClick={() => editTodo(task.id)}/>
        <Trash size={20} weight='fill' onClick={() => deleteTodo(task.id)}/>
      </div>
-
+```
 This adds the icons and adding function
 
 9.) In the EditTodoForm replace the const with 
 (EditTodoForm.jsx)
+```
 const EditTodoForm = ({editTodo, task}) => {
    const [value, setValue] = useState("")
    // on form submit prevent default action and call editTodo state setter and reset value to an empty string.
@@ -213,11 +217,12 @@ const EditTodoForm = ({editTodo, task}) => {
        editTodo(value, task.id);
        setValue("")
    }
-
+```
 
 
 10.) Add in the highlighted code or replace return.
 (TodoWrapper.jsx)
+```
  return (
        <div className='TodoWrapper'>
          <h1>List:</h1>
@@ -231,18 +236,21 @@ const EditTodoForm = ({editTodo, task}) => {
           )))}
        </div>
    )
+```
 
 11.) We need to update the code in the Todo.jsx to    
 (Todo.jsx)
+```
 // pulling the prop from the the TodoWrapper
 const Todo = ({task, deleteTodo, editTodo}) => {
-
+```
 
 Now that edit and delete is working lets make it so we can cross out the items when they have been completed. 
 
 12.) Make it so you can cross out the item 
 Add in highlighted code or replace the const and top part of the return.
 (Todo.jsx)
+```
 const Todo = ({task, toggleComplete, deleteTodo, editTodo}) => {
  return (
    // displays the to-dos that have been added by pulling
@@ -251,13 +259,14 @@ const Todo = ({task, toggleComplete, deleteTodo, editTodo}) => {
      <p onClick={() => toggleComplete(task.id)}
      className={`${task.completed ? 'completed': ""}`}
      >{task.task}</p>
-
+```
 
 13.) Add 
 toggleComplete={toggleComplete}
 To the bottom on the return before the deleteTodo and editTodo.
 (TodoWrapper.jsx)
+```
 toggleComplete={toggleComplete} deleteTodo={deleteTodo} editTodo={editTodo}
 
-
+```
 
