@@ -288,4 +288,3 @@ toggleComplete={toggleComplete} deleteTodo={deleteTodo} editTodo={editTodo}
 
 ````
 
-Rico type this 
