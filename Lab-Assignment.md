@@ -129,5 +129,135 @@ const [todos, setTodos] = useState([])
 
 > The **editTask** function updates the task name of a todo based on its id. 
 
+5.) Connect the Add Task Form
+File: TodoForm.jsx
+Update TodoForm to manage state and call the addTodo function:
+const TodoForm = ({addTodo}) => {
+  const [value, setValue] = useState("")
+  const handleSubmit = e => {
+      //prevent default action of a page reload
+      e.preventDefault();
+      addTodo(value);
+      //clears form after submission
+      setValue("")
+  }
+
+
+  return (
+    //This is where the task are entered to be added to the list
+    <form className='TodoForm' onSubmit={handleSubmit}>
+        <input
+        type="text"
+        className='todo-input'
+        // Binding the value of the input to the state variable.
+        value={value}
+        placeholder='enter task'
+        // on every keystroke update state value with current input value
+        onChange={(e) => setValue(e.target.value)}/>
+ <button type='submit' className='todo-btn'>Add Task</button>
+    </form>
+  )
+}
+
+Manages the state for the input value. When the form is submitted it calls the addTodos function that is passed from the parent to add a new todo to the list. 
+After submission the input field is cleared. 
+
+6.) Display the To-Do List
+Add below <h1>List:</h1> in the return 
+This shows the list but not the values inside the list. 
+(TodoWrapper.jsx)
+<TodoForm addTodo={addTodo}/>
+// maps over todos array and displays a list of Todo components
+ {todos?.map((todo, index) => (
+               <Todo task={todo} key={index} />
+           ))}
+
+Rendering a form for adding new to-do tasks through the TodoForm component. 
+Maps through the todos array and displays a Todo component for each item in the array, passing the task as a prop (task={todo}). 
+
+
+(making the code in the the list show up)
+7.) Replace the const and return in the Todo.jsx
+This brings in the values when adding new tasks to the list 
+(Todo.jsx)
+const Todo = ({task}) => {
+   return (
+     // displays the to-dos that have been added by pulling
+     <div className='Todo'>
+       <p>{task.task}</p>
+     </div>
+   )
+ }
+
+
+
+
+8.) Adding an edit and delete icons and giving them function
+In the Todo.jsx below the <p> tag add the code below
+
+{/*Give the icons an onClick event to pull in the prop for delete and function for edit from the TodoWrapper*/}
+     <div className="icon-container">
+       <NotePencil size={20} weight='fill' onClick={() => editTodo(task.id)}/>
+       <Trash size={20} weight='fill' onClick={() => deleteTodo(task.id)}/>
+     </div>
+
+This adds the icons and adding function
+
+9.) In the EditTodoForm replace the const with 
+(EditTodoForm.jsx)
+const EditTodoForm = ({editTodo, task}) => {
+   const [value, setValue] = useState("")
+   // on form submit prevent default action and call editTodo state setter and reset value to an empty string.
+   const handleSubmit = e => {
+       e.preventDefault();
+       editTodo(value, task.id);
+       setValue("")
+   }
+
+
+
+10.) Add in the highlighted code or replace return.
+(TodoWrapper.jsx)
+ return (
+       <div className='TodoWrapper'>
+         <h1>List:</h1>
+         <TodoForm addTodo={addTodo}/>
+           {todos?.map((todo, index) => (
+             todo.isEditing ? (
+               <EditTodoForm  editTodo={editTask} task={todo}/>
+           ) : (
+              <Todo task={todo} key={index} 
+              deleteTodo={deleteTodo} editTodo={editTodo}/>
+          )))}
+       </div>
+   )
+
+11.) We need to update the code in the Todo.jsx to    
+(Todo.jsx)
+// pulling the prop from the the TodoWrapper
+const Todo = ({task, deleteTodo, editTodo}) => {
+
+
+Now that edit and delete is working lets make it so we can cross out the items when they have been completed. 
+
+12.) Make it so you can cross out the item 
+Add in highlighted code or replace the const and top part of the return.
+(Todo.jsx)
+const Todo = ({task, toggleComplete, deleteTodo, editTodo}) => {
+ return (
+   // displays the to-dos that have been added by pulling
+   <div className='Todo'>
+   {/*adding an onEvent so that the task can be crossed off after completed. This is done by pulling from the prop toggleComplete*/}
+     <p onClick={() => toggleComplete(task.id)}
+     className={`${task.completed ? 'completed': ""}`}
+     >{task.task}</p>
+
+
+13.) Add 
+toggleComplete={toggleComplete}
+To the bottom on the return before the deleteTodo and editTodo.
+(TodoWrapper.jsx)
+toggleComplete={toggleComplete} deleteTodo={deleteTodo} editTodo={editTodo}
+
 
 
