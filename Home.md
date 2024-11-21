@@ -24,6 +24,7 @@ We will walk through the process of setting up Node.js and npm inside Visual Stu
 * Users will learn the basics of React and functional Java Script programming.
 * Users will learn to add CRUD functions to the React To-Do List app.
 * Users will learn to utilize React's useState hook to manage component state.
+* Users will learn to add icons from an outside source.
 
 
 ## Introduction to React
