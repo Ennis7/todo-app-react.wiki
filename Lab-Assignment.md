@@ -206,7 +206,7 @@ const Todo = ({task}) => {
 
 
 
-### 8.) Adding an edit and delete icons and giving them function
+### 8.) Adding edit and delete icons
 ***
 In the Todo.jsx below the <p> tag add the code below
 ```` ruby
@@ -218,8 +218,9 @@ In the Todo.jsx below the <p> tag add the code below
 ````
 This adds the icons and adding function
 
-### 9.) In the EditTodoForm replace the const with 
+### 9.) State initialization and form submission logic
 ***
+> In the EditTodoForm replace the const with 
 (EditTodoForm.jsx)
 ```` ruby
 const EditTodoForm = ({editTodo, task}) => {
@@ -277,7 +278,7 @@ const Todo = ({task, toggleComplete, deleteTodo, editTodo}) => {
      >{task.task}</p>
 ````
 
-### 13.) Add 
+### 13.) Add in toggleComplete in the TodoWrapper.jsx
 ***
 toggleComplete={toggleComplete}
 To the bottom on the return before the deleteTodo and editTodo.
