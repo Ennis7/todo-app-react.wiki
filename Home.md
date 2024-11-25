@@ -5,6 +5,7 @@ In this Wiki page you will find everything you need to create a to-do list using
 ## Requirements for the Training Module:
 * A code editor preferably Visual Studio Code.
 * Download Node.js
+* Basic understanding of HTML & Javascript.
 
 
 ## ****Table of Contents****
