@@ -52,7 +52,7 @@ return (
 The TodoForm.jsx page should look like this. (Here is An example of the [TodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/TodoForm.jsx)) 
 
 > In this code, we define a `<form>` element that includes an input field and a submit button. The `<input>` field is a controlled component. This means its value is directly tied to the value state variable. The **value={value}** attribute ensures that the input field reflects the state. For state management, The onChange handler updates the value state with the current input whenever the user types something. This makes the input field responsive to user input. Overall this code sets up the layout for entering a task. The input field is controlled by the value state and every time the user types, the state is updated. The submit button adds the task by invoking the handleSubmit function.
-
+***
 ### 2.) Edit Task Form 
 ***
 * Open up EditTodoForm.jsx 
@@ -79,7 +79,7 @@ return (
 The completed [EditTodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/EditTodoForm.jsx) file should look like this. 
 
 > Similar to the task creation form, we have a `<form>` element that includes an input field and a submit button. However, this form is designed for editing an existing task. The `<input>` field is a controlled component, just like in the "Add Task" form. The `value={value`} binds the input's value to the state variable value, ensuring that the field reflects the current state. When the user clicks this button, it triggers the handleSubmit function, which processes the edited task (e.g., updating it in the task list).
-
+***
 ### 3.) Add a Heading Above the Todo List
 ***
 * Open TodoWrapper.jsx 
@@ -88,7 +88,7 @@ The completed [EditTodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/m
 ```` ruby
 <h1>List:</h1>
 ````
-
+***
 ### 4.) State Management Functions 
 ***
 * In the TodoWrapper.jsx file, we will define several functions to manage the state of our list of tasks (todos). These functions will use React's useState hook to manage the state, and each function will perform a specific task, such as adding, editing or completing tasks. 
@@ -132,7 +132,7 @@ const [todos, setTodos] = useState([])
 > The **editTodo** function toggles the isEditing state of a todo item. It helps switch a todo item into edit mode, allowing the user to modify the task.
 
 > The **editTask** function updates the task name of a todo based on its id. 
-
+***
 ### 5.) Connecting the Add Task Form to the State
 ***
 * Update TodoForm to manage state and call the addTodo function:
@@ -174,7 +174,7 @@ const TodoForm = ({addTodo}) => {
 > `onSubmit` event in `<form>` and Triggers the `handleSubmit` function when the form is submitted.
 
 > The `addTodo(value)` Takes the new task value as input and adds the task to the `todos` state array `const [todos, setTodos] = useState([]);` so that the `TodoForm` can update the task list. 
-
+***
 ### 6.) Display the To-Do List
 ***
 * Below the `<h1>List:</h1>` in the return statement of `TodoWrapper.jsx`, add the following code:
@@ -193,7 +193,7 @@ const TodoForm = ({addTodo}) => {
 > `{todos?.map((todo, index) => (...))}` Maps over the todos array and passes each todo as a prop to the Todo component to display them. 
 
 >  The `index` Assigns a unique `key` to each todo task for optimal rendering.
-
+***
 ### 7.) Displaying Tasks in the Todo Component
 ***
 * To display individual tasks, replace the const and return in the Todo.jsx file with the following code:
@@ -212,7 +212,7 @@ const Todo = ({task}) => {
 This component is responsible for rendering a single task from the to-do list.
 `({ task })` Receives the task object as a prop from the parent `TodoWrapper.jsx`.
 `<p>{task.task}</p>` Accesses the task property of the task object to display its value inside a `<p>` tag.
-
+***
 ### 8.) Adding a edit icon
 ***
 * In the Todo.jsx, below the ``<p>`` tag add the following code:
@@ -231,7 +231,7 @@ This component is responsible for rendering a single task from the to-do list.
 
 > This icon has an onClick={} event that Triggers the editTodo function for the NotePencil task. It uses the (task.id) to determine which task is selected to edit.
 
-
+***
 ### 9.) Updating the EditTodoForm Component
 ***
 * To implement the edit functionality, replace the `const EditTodoForm = ({ editTodo, task }) => {};` declaration in the `EditTodoForm.jsx` file with the following:
@@ -249,7 +249,7 @@ const EditTodoForm = ({editTodo, task}) => {
 ````
 > This ensures that the EditTodoForm component effectively handles editing tasks in the to-do list, allowing the user to update the task description. 
 
-
+***
 ### 10.) Dynamic Task List with Conditional Rendering
 ***
 * Replace the return in `TodoWrapper.jsx` with the following code:
@@ -276,7 +276,7 @@ const EditTodoForm = ({editTodo, task}) => {
 
 > The `todos?.map()` Loops through the todos array and renders either the EditTodoForm or Todo component based on isEditing. 
 
-
+***
 ### 11.) Receiving Props   
 ***
 * Replace the top line of the `const Todo =` to add in the `deleteTodo` and `editTodo`
@@ -287,7 +287,7 @@ const EditTodoForm = ({editTodo, task}) => {
 const Todo = ({task, editTodo}) => {
 ````
 > With this const in place we can now use the edit and delete icons.
-
+***
 ### 12.) Completing a Task 
 ***
 * To enable task completion by toggling the completed status update the code in the `const Todo` in `Todo.jsx` with the following code:
@@ -306,7 +306,7 @@ const Todo = ({task, toggleComplete, editTodo}) => {
 > `onClick={() => toggleComplete(task.id)}` triggers the toggleComplete function When the user clicks on the task, and The task.id is passed to identify which task to toggle.
 
 > `className={${task.completed ? 'completed' : ''}}` is used to determine if the task is complete, If the `task.completed` is true, the class completed is applied to the <p> tag. If `task.completed` is false, no class is added, and the task remains styled as incomplete.
-
+***
 ### 13.) Adding toggleComplete to Mark Tasks as Completed to `TodoWrapper.jsx`
 ***
 * To allow a task to be marked as completed and cross it off, update the TodoWrapper.jsx and add the bolded code to pass the toggleComplete function to the Todo component.
