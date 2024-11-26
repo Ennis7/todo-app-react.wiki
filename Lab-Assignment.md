@@ -32,7 +32,7 @@ This starter folder includes some base code and files to create the To-do List a
 
 * In the TodoForm.jsx file, we will focus on creating a form where users can input new tasks. 
 * Update the return statement to render the form layout for adding tasks. 
-File: TodoForm.jsx.
+* File: TodoForm.jsx.
 ```` ruby
 return (
    //This is where the task are entered to be added to the list
@@ -83,17 +83,18 @@ The completed [EditTodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/m
 ***
 * Open TodoWrapper.jsx 
 * Add the following `<h1>` inside the div: 
+* File: TodoWrapper.jsx
 ```` ruby
 <h1>List:</h1>
 ````
 
 ### 4.) State Management Functions 
 ***
-* In the TodoWrapper.jsx file, we will define several functions to manage the state of our list of tasks (todos). These functions will use React's useState hook to manage the state, and each function will perform a specific task, such as adding, editing, completing, or deleting tasks. 
+* In the TodoWrapper.jsx file, we will define several functions to manage the state of our list of tasks (todos). These functions will use React's useState hook to manage the state, and each function will perform a specific task, such as adding, editing or completing tasks. 
 
 Below `const TodoWrapper = () => {` add in the code below.
 
-
+* File: TodoWrapper.jsx
 ```` ruby
      // This uses React’s useState hook to create a state variable (todos) with an initial empty array.   
 const [todos, setTodos] = useState([])
@@ -127,16 +128,14 @@ const [todos, setTodos] = useState([])
 
 > The **toggleComplete** function toggles the completed status of a todo. It takes the id of the todo and maps through the current todos array. If the todo's id matches, it updates the completed field otherwise, it returns the todo unchanged.
 
-> The **deleteTodo** function deletes a todo list item by filtering out the todo item with the given id from the todos array and updates the state to reflect the new list of todos.
-
 > The **editTodo** function toggles the isEditing state of a todo item. It helps switch a todo item into edit mode, allowing the user to modify the task.
 
 > The **editTask** function updates the task name of a todo based on its id. 
 
 ### 5.) Connecting the Add Task Form to the State
 ***
-File: TodoForm.jsx
-Update TodoForm to manage state and call the addTodo function:
+*Update TodoForm to manage state and call the addTodo function:
+*File: TodoForm.jsx
 ```` ruby
 const TodoForm = ({addTodo}) => {
   const [value, setValue] = useState("")
@@ -213,21 +212,21 @@ This component is responsible for rendering a single task from the to-do list.
 `({ task })` Receives the task object as a prop from the parent `TodoWrapper.jsx`.
 `<p>{task.task}</p>` Accesses the task property of the task object to display its value inside a `<p>` tag.
 
-### 8.) Adding edit and delete icons
+### 8.) Adding a edit icon
 ***
 In the Todo.jsx, below the ``<p>`` tag add the following code:
 ```` ruby
-{/*Give the icons an onClick event to pull in the prop for delete and function for edit from the TodoWrapper*/}
+{/*Give the icon an onClick event to pull in the function for edit from the TodoWrapper*/}
      <div className="icon-container">
        <NotePencil size={20} weight='fill' onClick={() => editTodo(task.id)}/>
      </div>
 ````
 * The completed code for [Todo.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/Todo.jsx) should look like this. 
-> These icons came from the website https://phosphoricons.com/. They have a large library of icons that you can choose from and change the color, size, and fill. 
+> These icon came from the website https://phosphoricons.com/. They have a large library of icons that you can choose from and change the color, size, and fill. 
 
-> Here we chose the NotePencil for editing and Trash for the delete with size 20 and weight fill for both.
+> Here we chose the NotePencil for editing with size 20 and weight fill for both.
 
-> These two icons have an onClick={} event that Triggers the editTodo function for the NotePencil and the deleteTodo function to remove the task. Both use the (task.id) to determine which task is selected to edit or delete. 
+> This icon has an onClick={} event that Triggers the editTodo function for the NotePencil task. It uses the (task.id) to determine which task is selected to edit.
 
 
 ### 9.) Updating the EditTodoForm Component
