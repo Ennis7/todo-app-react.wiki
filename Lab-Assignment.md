@@ -58,6 +58,7 @@ The TodoForm.jsx page should look like this. (Here is An example of the [TodoFor
 * Open up EditTodoForm.jsx 
 * Next, we’ll create a form to edit existing tasks. 
 * Update the return statement to render the form layout.
+* File: EditTodoForm.jsx
 ```` ruby
 return (
    <form className='TodoForm' onSubmit={handleSubmit}>
@@ -134,8 +135,8 @@ const [todos, setTodos] = useState([])
 
 ### 5.) Connecting the Add Task Form to the State
 ***
-*Update TodoForm to manage state and call the addTodo function:
-*File: TodoForm.jsx
+* Update TodoForm to manage state and call the addTodo function:
+* File: TodoForm.jsx
 ```` ruby
 const TodoForm = ({addTodo}) => {
   const [value, setValue] = useState("")
@@ -176,9 +177,9 @@ const TodoForm = ({addTodo}) => {
 
 ### 6.) Display the To-Do List
 ***
-Below the `<h1>List:</h1>` in the return statement of `TodoWrapper.jsx`, add the following code:
+* Below the `<h1>List:</h1>` in the return statement of `TodoWrapper.jsx`, add the following code:
 
-File: `TodoWrapper.jsx`
+* File: `TodoWrapper.jsx`
 ```` ruby
 <TodoForm addTodo={addTodo}/>
 // maps over todos array and displays a list of Todo components
@@ -195,9 +196,9 @@ File: `TodoWrapper.jsx`
 
 ### 7.) Displaying Tasks in the Todo Component
 ***
-To display individual tasks, replace the const and return in the Todo.jsx file with the following code:
+* To display individual tasks, replace the const and return in the Todo.jsx file with the following code:
 
-File: Todo.jsx
+* File: Todo.jsx
 ```` ruby
 const Todo = ({task}) => {
    return (
@@ -214,7 +215,9 @@ This component is responsible for rendering a single task from the to-do list.
 
 ### 8.) Adding a edit icon
 ***
-In the Todo.jsx, below the ``<p>`` tag add the following code:
+* In the Todo.jsx, below the ``<p>`` tag add the following code:
+
+* File: todo.jsx
 ```` ruby
 {/*Give the icon an onClick event to pull in the function for edit from the TodoWrapper*/}
      <div className="icon-container">
@@ -231,9 +234,9 @@ In the Todo.jsx, below the ``<p>`` tag add the following code:
 
 ### 9.) Updating the EditTodoForm Component
 ***
-To implement the edit functionality, replace the `const EditTodoForm = ({ editTodo, task }) => {};` declaration in the `EditTodoForm.jsx` file with the following:
+* To implement the edit functionality, replace the `const EditTodoForm = ({ editTodo, task }) => {};` declaration in the `EditTodoForm.jsx` file with the following:
 
-File:`(EditTodoForm.jsx)`
+* File:`(EditTodoForm.jsx)`
 ```` ruby
 const EditTodoForm = ({editTodo, task}) => {
    const [value, setValue] = useState("")
@@ -248,10 +251,10 @@ const EditTodoForm = ({editTodo, task}) => {
 
 
 ### 10.) Dynamic Task List with Conditional Rendering
-
-Replace the return in `TodoWrapper.jsx` with the following code:
 ***
-(TodoWrapper.jsx)
+* Replace the return in `TodoWrapper.jsx` with the following code:
+
+* File: TodoWrapper.jsx
 ```` ruby
  return (
        <div className='TodoWrapper'>
@@ -276,9 +279,9 @@ Replace the return in `TodoWrapper.jsx` with the following code:
 
 ### 11.) Receiving Props   
 ***
-Replace the top line of the `const Todo =` to add in the `deleteTodo` and `editTodo`
+* Replace the top line of the `const Todo =` to add in the `deleteTodo` and `editTodo`
 
-(Todo.jsx)
+* File: Todo.jsx
 ```` ruby
 // pulling the prop from the the TodoWrapper
 const Todo = ({task, editTodo}) => {
@@ -287,8 +290,9 @@ const Todo = ({task, editTodo}) => {
 
 ### 12.) Completing a Task 
 ***
-To enable task completion by toggling the completed status update the code in the `const Todo` in `Todo.jsx` with the following code:
-(Todo.jsx)
+* To enable task completion by toggling the completed status update the code in the `const Todo` in `Todo.jsx` with the following code:
+
+* File: Todo.jsx
 ```` ruby
 const Todo = ({task, toggleComplete, editTodo}) => {
  return (
@@ -305,9 +309,9 @@ const Todo = ({task, toggleComplete, editTodo}) => {
 
 ### 13.) Adding toggleComplete to Mark Tasks as Completed to `TodoWrapper.jsx`
 ***
-To allow a task to be marked as completed and cross it off, update the TodoWrapper.jsx and add the bolded code to pass the toggleComplete function to the Todo component.
+* To allow a task to be marked as completed and cross it off, update the TodoWrapper.jsx and add the bolded code to pass the toggleComplete function to the Todo component.
 
-(TodoWrapper.jsx)
+* File: TodoWrapper.jsx
 
 ```` ruby
 <Todo task={todo} key={index}
