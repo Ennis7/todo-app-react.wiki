@@ -313,7 +313,7 @@ To allow a task to be marked as completed and cross it off, update the TodoWrapp
 ```` ruby
 <Todo task={todo} key={index}
 // actions that can be taken on the list items. (edit, delete, and mark completed
-**toggleComplete={toggleComplete} editTodo={editTodo}/>**
+toggleComplete={toggleComplete} editTodo={editTodo}/>
 )))}
 </div>
 
