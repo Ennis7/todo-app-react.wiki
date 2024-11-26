@@ -109,10 +109,6 @@ const [todos, setTodos] = useState([])
            {...todo, completed: !todo.completed} : todo
        ))
    }
-   // function that calls the todos state setter and deletes the selected todo based on the todo id.
-   const deleteTodo = id => {
-       setTodos(todos.filter(todo => todo.id !== id))
-   }
    // function that calls the todos state setter and allows you to set the selected todo in edit mode.
    const editTodo = id => {
        setTodos(todos.map(todo => todo.id === id ? {
@@ -224,7 +220,6 @@ In the Todo.jsx, below the <p> tag add the following code:
 {/*Give the icons an onClick event to pull in the prop for delete and function for edit from the TodoWrapper*/}
      <div className="icon-container">
        <NotePencil size={20} weight='fill' onClick={() => editTodo(task.id)}/>
-       <Trash size={20} weight='fill' onClick={() => deleteTodo(task.id)}/>
      </div>
 ````
 * The completed code for [Todo.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/Todo.jsx) should look like this. 
@@ -268,7 +263,7 @@ Replace the return in `TodoWrapper.jsx` with the following code:
                <EditTodoForm  editTodo={editTask} task={todo}/>
            ) : (
               <Todo task={todo} key={index} 
-              deleteTodo={deleteTodo} editTodo={editTodo}/>
+               editTodo={editTodo}/>
           )))}
        </div>
    )
@@ -287,7 +282,7 @@ Replace the top line of the `const Todo =` to add in the `deleteTodo` and `editT
 (Todo.jsx)
 ```` ruby
 // pulling the prop from the the TodoWrapper
-const Todo = ({task, deleteTodo, editTodo}) => {
+const Todo = ({task, editTodo}) => {
 ````
 > With this const in place we can now use the edit and delete icons.
 
@@ -296,7 +291,7 @@ const Todo = ({task, deleteTodo, editTodo}) => {
 To enable task completion by toggling the completed status update the code in the `const Todo` in `Todo.jsx` with the following code:
 (Todo.jsx)
 ```` ruby
-const Todo = ({task, toggleComplete, deleteTodo, editTodo}) => {
+const Todo = ({task, toggleComplete, editTodo}) => {
  return (
    // displays the to-dos that have been added by pulling
    <div className='Todo'>
@@ -318,7 +313,7 @@ To allow a task to be marked as completed and cross it off, update the TodoWrapp
 ```` ruby
 <Todo task={todo} key={index}
 // actions that can be taken on the list items. (edit, delete, and mark completed
-**toggleComplete={toggleComplete} deleteTodo={deleteTodo} editTodo={editTodo}/>**
+**toggleComplete={toggleComplete} editTodo={editTodo}/>**
 )))}
 </div>
 
