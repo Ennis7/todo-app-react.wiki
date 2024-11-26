@@ -30,9 +30,9 @@ This starter folder includes some base code and files to create the To-do List a
 ### 1. Setting Up Form Layout
 ***
 
-* open **TodoForm.jsx**
-*To begin, we will focus on creating a form where users can input new tasks. This will be done in TodoForm.jsx.
+* In the TodoForm.jsx file, we will focus on creating a form where users can input new tasks. 
 * Update the return statement to render the form layout for adding tasks. 
+File: TodoForm.jsx.
 ```` ruby
 return (
    //This is where the task are entered to be added to the list
