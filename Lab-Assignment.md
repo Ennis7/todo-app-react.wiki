@@ -338,7 +338,9 @@ To do this you will need to edit the TodoWrapper.jsx and Todo.jsx.
 In the TodoWrapper.jsx add a const deleteTodo function. The edit and delete functions are very similar but not identical but using the edit as an example should be helpful.  
 
 In the Todo.jsx add a in the icon you can you the code give or you can go to https://phosphoricons.com/ and try creating your own.
-```` ruby <Trash size={20} weight='fill' onClick={() => deleteTodo(task.id)}/> ````
+```` ruby 
+<Trash size={20} weight='fill' onClick={() => deleteTodo(task.id)}/> 
+````
 If you named your delete function something different make sure to update the code. 
 
      
