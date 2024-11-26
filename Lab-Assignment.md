@@ -26,7 +26,7 @@
 > http://localhost:5173/ 
 
 This starter folder includes some base code and files to create the To-do List app. This lab will focus on building the component pages and the codes required to create the logic behind each app functionality. 
-
+***
 ### 1. Setting Up Form Layout
 ***
 
