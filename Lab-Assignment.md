@@ -307,7 +307,7 @@ const Todo = ({task, toggleComplete, editTodo}) => {
 
 > `className={${task.completed ? 'completed' : ''}}` is used to determine if the task is complete, If the `task.completed` is true, the class completed is applied to the <p> tag. If `task.completed` is false, no class is added, and the task remains styled as incomplete.
 ***
-### 13.) Adding toggleComplete to Mark Tasks as Completed to `TodoWrapper.jsx`
+### 13.) Adding toggleComplete to Mark Tasks as Completed
 ***
 * To allow a task to be marked as completed and cross it off, update the TodoWrapper.jsx and add the bolded code to pass the toggleComplete function to the Todo component.
 
