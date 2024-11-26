@@ -215,7 +215,7 @@ This component is responsible for rendering a single task from the to-do list.
 
 ### 8.) Adding edit and delete icons
 ***
-In the Todo.jsx, below the <p> tag add the following code:
+In the Todo.jsx, below the ``<p>`` tag add the following code:
 ```` ruby
 {/*Give the icons an onClick event to pull in the prop for delete and function for edit from the TodoWrapper*/}
      <div className="icon-container">
