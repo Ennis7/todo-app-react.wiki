@@ -326,3 +326,16 @@ To allow a task to be marked as completed and cross it off, update the TodoWrapp
 ***
 ## App Complete
 Congratulations! You have successfully built a functional To-Do List React application that allows users to add, delete, edit, and mark tasks as complete. Through this module, you've learned how to manage state, handle user interactions, and conditionally render components. By including features such as editing tasks, deleting them, and visually marking them as completed, you've created an interactive task management tool. you can continue to enhance and expand your app by adding more features, improving styling, or integrating it with external APIs for persistent storage. Keep experimenting, and enjoy building powerful applications with React!
+
+***
+## On Your Own
+Test out what you have learned and add a delete function.
+To do this you will need to edit the TodoWrapper.jsx and Todo.jsx. 
+
+In the TodoWrapper.jsx add a const deleteTodo function. The edit and delete functions are very similar but not identical but using the edit as an example should be helpful.  
+
+In the Todo.jsx add a in the icon you can you the code give or you can go to https://phosphoricons.com/ and try creating your own.
+<Trash size={20} weight='fill' onClick={() => deleteTodo(task.id)}/>
+If you named your delete function something different make sure to update the code. 
+
+     
