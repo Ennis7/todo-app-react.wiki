@@ -279,14 +279,14 @@ const EditTodoForm = ({editTodo, task}) => {
 ***
 ### 11.) Receiving Props   
 ***
-* Replace the top line of the `const Todo =` to add in the `deleteTodo` and `editTodo`
+* Replace the top line of the `const Todo =` to add in the `editTodo`
 
 * File: Todo.jsx
 ```` ruby
 // pulling the prop from the the TodoWrapper
 const Todo = ({task, editTodo}) => {
 ````
-> With this const in place we can now use the edit and delete icons.
+> With this const in place we can now use the edit icons.
 ***
 ### 12.) Completing a Task 
 ***
@@ -315,13 +315,13 @@ const Todo = ({task, toggleComplete, editTodo}) => {
 
 ```` ruby
 <Todo task={todo} key={index}
-// actions that can be taken on the list items. (edit, delete, and mark completed
+// actions that can be taken on the list items. (edit, and mark completed
 toggleComplete={toggleComplete} editTodo={editTodo}/>
 )))}
 </div>
 
 ````
-> By adding the `toggleComplete={toggleComplete} deleteTodo={deleteTodo} editTodo={editTodo}/>` in it passes the toggleComplete function and allows a task to be marked completed. 
+> By adding the `toggleComplete={toggleComplete} editTodo={editTodo}/>` in it passes the toggleComplete function and allows a task to be marked completed. 
 
 > The user should be able to cross out items on the list.
 
@@ -339,7 +339,7 @@ In the Todo.jsx add in a the icon you can you the code give or you can go to htt
 ````
 If you named your delete function something different make sure to update the code. 
 ***
-Take a quiz and see what you have learned!
+## Take a quiz and see what you have learned!
 ***
 https://kahoot.it/challenge/09915033?challenge-id=b35acb4d-4478-43c3-bc35-7b5770489b91_1732680588627
 
