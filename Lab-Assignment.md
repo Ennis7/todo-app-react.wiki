@@ -325,13 +325,9 @@ toggleComplete={toggleComplete} editTodo={editTodo}/>
 
 > The user should be able to cross out items on the list.
 
-
-***
-## App Complete
-Congratulations! You have successfully built a functional To-Do List React application that allows users to add, delete, edit, and mark tasks as complete. Through this module, you've learned how to manage state, handle user interactions, and conditionally render components. By including features such as editing tasks, deleting them, and visually marking them as completed, you've created an interactive task management tool. you can continue to enhance and expand your app by adding more features, improving styling, or integrating it with external APIs for persistent storage. Keep experimenting, and enjoy building powerful applications with React!
-
 ***
 ## On Your Own
+***
 Test out what you have learned and add a delete function.
 To do this you will need to edit the TodoWrapper.jsx and Todo.jsx. 
 
@@ -342,5 +338,14 @@ In the Todo.jsx add in a the icon you can you the code give or you can go to htt
 <Trash size={20} weight='fill' onClick={() => deleteTodo(task.id)}/> 
 ````
 If you named your delete function something different make sure to update the code. 
+***
+Take a quiz and see what you have learned!
+***
+https://kahoot.it/challenge/09915033?challenge-id=b35acb4d-4478-43c3-bc35-7b5770489b91_1732680588627
+
+***
+## App Complete
+***
+Congratulations! You have successfully built a functional To-Do List React application that allows users to add, delete, edit, and mark tasks as complete. Through this module, you've learned how to manage state, handle user interactions, and conditionally render components. By including features such as editing tasks, deleting them, and visually marking them as completed, you've created an interactive task management tool. you can continue to enhance and expand your app by adding more features, improving styling, or integrating it with external APIs for persistent storage. Keep experimenting, and enjoy building powerful applications with React!
 
      
