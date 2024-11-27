@@ -1,5 +1,6 @@
 # To-do List React app
 ## How to start the project
+* Walk through video tutorial: https://youtu.be/5o9N7Clmgho
 * Download [Node.js](https://nodejs.org/en) if you haven't. 
 * Go to GitHub and download the [Starter Folder](https://github.com/Ennis7/todo-app-react/tree/starter).
 * Open the folder in Visual Studios code by going to **File --> Open Folder** and selecting the extracted todo-app-react folder.
