@@ -345,9 +345,21 @@ If you named your delete function something different make sure to update the co
 ***
 Congratulations! You have successfully built a functional To-Do List React application that allows users to add, delete, edit, and mark tasks as complete. Through this module, you've learned how to manage state, handle user interactions, and conditionally render components. By including features such as editing tasks, deleting them, and visually marking them as completed, you've created an interactive task management tool. you can continue to enhance and expand your app by adding more features, improving styling, or integrating it with external APIs for persistent storage. Keep experimenting, and enjoy building powerful applications with React!
 
+### **Troubleshooting**
+If your app is not working properly, reference these finished project codes.
+
+* [EditTodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/EditTodoForm.jsx)
+
+* [Todo.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/Todo.jsx)
+
+* [TodoForm.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/TodoForm.jsx)
+
+* [TodoWrapper.jsx](https://github.com/Ennis7/todo-app-react/blob/main/src/components/TodoWrapper.jsx)
+
+
 ***
 ## Take a quiz and see what you have learned!
-https://kahoot.it/challenge/09915033?challenge-id=b35acb4d-4478-43c3-bc35-7b5770489b91_1732680588627
+[React Kahoot](https://create.kahoot.it/details/09b990a2-45bc-4bdf-83a5-38739c0b663c)
 ***
 
     
