@@ -247,7 +247,8 @@ The project should now be live. Open a browser window and go to the localhost di
 
 ***
 
-
+## [Lab Assignment](https://github.com/Ennis7/todo-app-react/wiki/Lab-Assignment)
+ 
 
 
 
