@@ -7,7 +7,7 @@
 * Open the Terminal in VS code by selecting the **Terminal** tab in the menu bar. 
 * Type this command in the terminal to check if Node.js is installed - ``Node -v`` If there is an error, the user needs to install Node.js
 * In the terminal enter:
-``npm Install``
+``npm install``
 > This command is used in node.js projects to install dependencies and libraries to ensure the project has all the required files to run. 
 * Check if npm is installed properly, run this command in the terminal- ``Npm -v`` 
 * If there is an error, you need to open PowerShell as Administrator.
