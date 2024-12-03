@@ -183,7 +183,7 @@ const TodoForm = ({addTodo}) => {
 * File: `TodoWrapper.jsx`
 ```` ruby
 <TodoForm addTodo={addTodo}/>
-// maps over todos array and displays a list of Todo components
+{/*maps over todos array and displays a list of Todo components*/}
  {todos?.map((todo, index) => (
                <Todo task={todo} key={index} />
            ))}
