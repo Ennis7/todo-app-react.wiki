@@ -311,7 +311,7 @@ const Todo = ({task, toggleComplete, editTodo}) => {
 ### 13.) Adding toggleComplete to Mark Tasks as Completed
 ***
 * To allow a task to be marked as completed and cross it off, update the TodoWrapper.jsx and add the bolded code to pass the toggleComplete function to the Todo component.
-
+* At the bottom of the return replace the section of code to add in the toggle complete.
 * File: TodoWrapper.jsx
 
 ```` ruby
